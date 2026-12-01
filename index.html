@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes Readmission AI | CatBoost</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c31;--panel2:#18243c;--text:#edf3ff;--muted:#9eacc7;--line:#283653;--blue:#70a5ff;--cyan:#55d6c2;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1a2b4b 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:32px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#5b8cff,#4ad4bd);display:grid;place-items:center;color:#061326;font-size:24px;font-weight:900}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.brand h1{font-size:19px;margin:3px 0}.pill{border:1px solid #2c765f;color:#81e5c7;border-radius:30px;padding:8px 12px;font-size:12px}
+.hero{padding:28px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,#182945,#111b30 68%);margin-bottom:20px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:9px 0 12px;max-width:720px}.hero p{color:var(--muted);max-width:740px;line-height:1.65;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 25px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px}.stat{padding:18px}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:8px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{padding:22px}.panel h3{margin:0 0 6px;font-size:18px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.tabs{display:flex;gap:8px;margin:16px 0}.tab{border:1px solid var(--line);background:#10192b;color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer}.tab.active{background:#243b62;color:white;border-color:#527bb7}.pane{display:none}.pane.active{display:block}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:550px;overflow:auto;padding:2px 4px 8px 0}.field label{display:block;color:#b9c7df;font-size:11px;margin:0 0 6px}.field input,.field select{width:100%;background:#0d1627;border:1px solid #2c3c59;border-radius:9px;padding:10px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#77a7ff,#58d6c2);color:#071326}.btnrow{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.upload{border:1px dashed #496080;border-radius:14px;padding:28px 18px;text-align:center;background:#0e1728}.upload input{max-width:100%;margin:18px auto;color:var(--muted)}.muted{color:var(--muted);font-size:12px}.metriclist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:12px}.metric span{color:var(--muted);font-size:12px}.metric b{display:block;font-size:21px;margin-top:6px}.cm{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}.cm td,.cm th{border:1px solid var(--line);padding:10px;text-align:center}.cm th{color:var(--muted);font-weight:600}.notice{margin-top:17px;padding:13px 14px;border-radius:11px;background:#2b2417;color:#f4d8a3;font-size:12px;line-height:1.55}.flash{padding:12px;border-radius:10px;background:#42252b;color:#ffc0c0;margin:12px 0}.footer{text-align:center;color:#7787a3;font-size:11px;margin-top:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.wrap{padding:18px 12px}.hero{padding:22px}.fieldgrid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{display:none}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">+</div><div><div class="eyebrow">PREDICTIVE HEALTH ANALYTICS</div><h1>Diabetes Readmission AI</h1></div></div><div class="pill">● CatBoost model loaded</div></header>
+<section class="hero"><div class="eyebrow">HOSPITAL READMISSION BENCHMARK</div><h2>Predict readmission risk.<br>Support better follow-up planning.</h2><p>A research prototype trained on the diabetes hospital encounter dataset. Review the historical benchmark, enter one patient record, or upload a CSV to generate readmission predictions.</p></section>
+<section class="stats">
+<div class="stat"><small>Test accuracy</small><strong>{{ "%.2f"|format(metrics.accuracy*100) }}%</strong></div>
+<div class="stat"><small>Precision</small><strong>{{ "%.2f"|format(metrics.precision*100) }}%</strong></div>
+<div class="stat"><small>Recall</small><strong>{{ "%.2f"|format(metrics.recall*100) }}%</strong></div>
+<div class="stat"><small>F1-score</small><strong>{{ "%.2f"|format(metrics.f1_score*100) }}%</strong></div>
+</section>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash">{{message}}</div>{% endfor %}{% endwith %}
+<section class="layout">
+<div class="panel"><h3>Make a prediction</h3><p class="sub">Choose a single-patient entry or upload multiple patient records. The form contains the 47 features expected by the trained model.</p>
+<div class="tabs"><button class="tab active" onclick="showTab('manual',this)">Single patient</button><button class="tab" onclick="showTab('csv',this)">CSV upload</button></div>
+<div class="pane active" id="manual"><form method="post" action="/predict-form"><div class="fieldgrid">
+{% for col,spec in schema.items() %}<div class="field"><label for="{{col}}">{{col.replace('_',' ')|title}}</label>
+{% if spec.type == 'categorical' %}<select name="{{col}}" id="{{col}}"><option value="">Unknown / not provided</option>{% for opt in spec.options %}<option value="{{opt}}">{{opt}}</option>{% endfor %}</select>
+{% else %}<input name="{{col}}" id="{{col}}" type="number" step="any" placeholder="Enter {{col.replace('_',' ')}}">{% endif %}
+</div>{% endfor %}
+</div><div class="btnrow"><button class="btn" type="submit">Predict readmission</button><span class="muted">Blank numeric fields are treated as missing.</span></div></form></div>
+<div class="pane" id="csv"><form method="post" action="/predict-csv" enctype="multipart/form-data"><div class="upload"><div style="font-size:32px">⇧</div><b>Upload patient records CSV</b><p class="muted">CSV must contain the same 47 feature columns used for training.</p><input type="file" name="file" accept=".csv" required><div><button class="btn" type="submit">Generate predictions</button></div></div></form><div class="btnrow"><a class="muted" href="/download-template">Download CSV input template ↓</a></div></div>
+</div>
+<div class="panel"><h3>Model benchmark</h3><p class="sub">Held-out test-set performance. Test split is grouped by patient number.</p>
+<div class="metriclist">
+<div class="metric"><span>ROC-AUC</span><b>{{"%.2f"|format(metrics.roc_auc*100)}}%</b></div><div class="metric"><span>PR-AUC</span><b>{{"%.2f"|format(metrics.pr_auc*100)}}%</b></div>
+<div class="metric"><span>Balanced accuracy</span><b>{{"%.2f"|format(metrics.balanced_accuracy*100)}}%</b></div><div class="metric"><span>Test encounters</span><b>{{"{:,}".format(metrics.test_rows)}}</b></div>
+</div>
+<table class="cm"><tr><th colspan="3">Confusion matrix</th></tr><tr><th>Actual / Predicted</th><th>Not readmitted</th><th>Readmitted</th></tr><tr><th>Not readmitted</th><td>{{"{:,}".format(metrics.confusion_matrix.true_negative)}}</td><td>{{"{:,}".format(metrics.confusion_matrix.false_positive)}}</td></tr><tr><th>Readmitted</th><td>{{"{:,}".format(metrics.confusion_matrix.false_negative)}}</td><td>{{"{:,}".format(metrics.confusion_matrix.true_positive)}}</td></tr></table>
+<div class="notice"><b>Research use only.</b> This model predicts the combined outcome (readmitted within 30 days or after 30 days) versus not readmitted. It is not a diagnosis or a clinically validated decision tool. Predictions should be reviewed by qualified healthcare professionals.</div>
+</div></section>
+<div class="footer">CATBOOST · BINARY CLASSIFICATION · THRESHOLD 0.50 · RESEARCH PROTOTYPE</div>
+</main>
+<script>function showTab(id,btn){document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}</script>
+</body></html>
